@@ -58,7 +58,7 @@
         {{#map}}
         <details class="edt-part{{#locked}} is-locked{{/locked}}{{#complete}} is-done{{/complete}}{{#current}} is-current{{/current}}"{{#expanded}} open{{/expanded}}>
             <summary class="edt-part__head">
-                <span class="edt-part__badge" aria-hidden="true">{{#locked}}<i class="edt-i3d edt-i3d--khoa" aria-hidden="true"></i>{{/locked}}{{^locked}}{{#complete}}✓{{/complete}}{{^complete}}{{badge}}{{/complete}}{{/locked}}</span>
+                <span class="edt-part__badge" aria-hidden="true">{{#locked}}<i class="edt-i3d edt-i3d--khoa" aria-hidden="true"></i>{{/locked}}{{^locked}}{{#complete}}✓{{/complete}}{{^complete}}{{{badge}}}{{/complete}}{{/locked}}</span>
                 <span class="edt-part__name">
                     <small>{{kicker}}</small>
                     <b>{{title}}</b>
