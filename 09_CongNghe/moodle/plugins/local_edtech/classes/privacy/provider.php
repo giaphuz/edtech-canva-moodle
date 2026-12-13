@@ -27,9 +27,11 @@ class provider implements \core_privacy\local\metadata\provider {
      */
     public static function get_metadata(collection $collection): collection {
         foreach (['local_edtech_state', 'local_edtech_day', 'local_edtech_srs', 'local_edtech_stars', 'local_edtech_points', 'local_edtech_feedback',
-                'local_edtech_request'] as $table) {
+                'local_edtech_request', 'local_edtech_aicham'] as $table) {
             $collection->add_database_table($table, ['userid' => 'privacy:metadata:userid'], 'privacy:metadata:' . $table);
         }
+        // Ảnh bài nộp được gửi tới Google Gemini để nhận xét (không lưu ảnh trong Moodle).
+        $collection->add_external_location_link('gemini', ['image' => 'privacy:metadata:gemini:image'], 'privacy:metadata:gemini');
         return $collection;
     }
 }

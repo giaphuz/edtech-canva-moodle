@@ -18,7 +18,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_edtech';
-$plugin->version   = 2026120606;
+$plugin->version   = 2026121401;
 $plugin->requires  = 2024100700; // Moodle 4.5 trở lên (dùng Hooks API).
 $plugin->maturity  = MATURITY_BETA;
 $plugin->release   = '0.1 (demo hết Module 0)';
