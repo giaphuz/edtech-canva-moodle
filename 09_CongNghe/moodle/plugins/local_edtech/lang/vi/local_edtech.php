@@ -41,3 +41,6 @@ $string['task_settle'] = 'Chốt chuỗi ngày học (dùng thẻ bảo vệ ho�
 $string['task_reminders'] = 'Ếch Tếch nhắc học buổi tối';
 $string['task_rewards'] = 'Chúc mừng top 5 bảng xếp hạng hằng tháng';
 $string['task_approvedelete'] = 'Tự duyệt yêu cầu xoá tài khoản sau thời gian chờ';
+$string['privacy:metadata:local_edtech_aicham'] = 'Kết quả AI nhận xét bài nộp: loại bài, điểm tham khảo, nhận xét. Không lưu ảnh.';
+$string['privacy:metadata:gemini'] = 'Ảnh bài nộp được gửi tới Google Gemini để nhận xét, chỉ khi học viên tích đồng ý ở mỗi lần gửi.';
+$string['privacy:metadata:gemini:image'] = 'Ảnh học viên xuất từ Canva và tự tải lên.';

@@ -3359,6 +3359,8 @@ html:not(.edtech-auth) body {
     --edt-art-s: 360px;
     --edt-art-l: 40px;
     --edt-art-b: 10px;
+    /* Dải màu loang nền: xanh ngọc (trái) sang tím hồng (phải), nằm dưới cùng các lớp thước kẻ. */
+    --edt-wash: linear-gradient(105deg, #dcf3fd 0%, #e9f4ff 22%, #f5f7fd 48%, #e9ebfe 74%, #f1e6fd 100%);
     background-image:
         var(--edt-bg-art),
         linear-gradient(var(--edt-guide), var(--edt-guide)),
@@ -3366,7 +3368,8 @@ html:not(.edtech-auth) body {
         repeating-linear-gradient(90deg, var(--edt-ruler) 0 1px, transparent 1px 100px),
         repeating-linear-gradient(90deg, var(--edt-ruler) 0 1px, transparent 1px 20px),
         repeating-linear-gradient(180deg, var(--edt-ruler) 0 1px, transparent 1px 100px),
-        repeating-linear-gradient(180deg, var(--edt-ruler) 0 1px, transparent 1px 20px) !important;
+        repeating-linear-gradient(180deg, var(--edt-ruler) 0 1px, transparent 1px 20px),
+        var(--edt-wash) !important;
     background-position:
         left var(--edt-art-l) bottom var(--edt-art-b),
         left calc(var(--edt-art-l) + var(--edt-art-s) / 2) top 0,
@@ -3374,8 +3377,9 @@ html:not(.edtech-auth) body {
         left 0 top 61px,
         left 0 top 61px,
         left 0 top 61px,
-        left 0 top 61px !important;
-    background-size: var(--edt-art-s) var(--edt-art-s), 1px 100%, 100% 1px, 100% 12px, 100% 6px, 12px 100%, 6px 100% !important;
+        left 0 top 61px,
+        left top !important;
+    background-size: var(--edt-art-s) var(--edt-art-s), 1px 100%, 100% 1px, 100% 12px, 100% 6px, 12px 100%, 6px 100%, 100% 100% !important;
     background-repeat: no-repeat !important;
     background-attachment: fixed !important;
 }
@@ -3383,6 +3387,7 @@ html[data-bs-theme="dark"]:not(.edtech-auth) body {
     --edt-guide: rgba(255, 90, 174, .28);
     --edt-ruler: rgba(201, 204, 245, .18);
     --edt-bg-art: url("/local/edtech/pix/nen/goc-toi.webp");
+    --edt-wash: linear-gradient(105deg, rgba(0, 196, 204, .16) 0%, rgba(43, 127, 240, .07) 30%, transparent 52%, rgba(90, 50, 250, .14) 78%, rgba(176, 64, 214, .17) 100%);
 }
 html[data-bs-theme="dark"]:not(.edtech-auth) body #page,
 html[data-bs-theme="dark"]:not(.edtech-auth) body #page-wrapper {

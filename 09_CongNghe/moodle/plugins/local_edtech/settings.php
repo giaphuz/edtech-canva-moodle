@@ -38,6 +38,21 @@ if ($hassiteconfig) {
         'Mã người dùng (id), cách nhau dấu phẩy. Các tài khoản này luôn có ít nhất 3 câu ôn tập đến hạn để xem và thử ô '
         . '"Ôn tập nhanh". Để trống khi khoá chạy thật.', '', PARAM_SEQUENCE));
 
+    $settings->add(new admin_setting_heading('local_edtech/hai', 'AI nhận xét bài nộp (Gemini)',
+        'Học viên nộp ảnh xuất từ Canva, AI trả về điểm THAM KHẢO và nhận xét theo bảng tiêu chí. Điểm này không vào sổ điểm; điểm chính thức do người chấm quyết định. '
+        . '<b>Lưu ý quyền riêng tư:</b> khoá lấy từ Google AI Studio không bật thanh toán thuộc gói miễn phí; theo điều khoản của Google, nội dung gửi qua gói miễn phí có thể được dùng để cải thiện sản phẩm của Google '
+        . 'và có thể được người đọc duyệt. Học viên được cảnh báo và phải tích đồng ý trước mỗi lần gửi. Không bao giờ ghi khoá API vào mã nguồn hay đưa lên GitHub.'));
+    $settings->add(new admin_setting_configcheckbox('local_edtech/aienabled', 'Bật AI nhận xét bài nộp', 'Chỉ bật khi đã nhập khoá API bên dưới.', 0));
+    $settings->add(new admin_setting_configpasswordunmask('local_edtech/geminikey', 'Khoá API Gemini',
+        'Tạo tại Google AI Studio (aistudio.google.com, mục Get API key). Lưu trong cơ sở dữ liệu Moodle.', ''));
+    $settings->add(new admin_setting_configtext('local_edtech/geminimodel', 'Tên mô hình Gemini',
+        'Mặc định gemini-3.8-flash. Tên mô hình và hạn mức miễn phí do Google thay đổi; nếu báo lỗi, xem danh sách mô hình hiện hành trong AI Studio.', 'gemini-3.8-flash', '/^[A-Za-z0-9._-]+$/'));
+    $settings->add(new admin_setting_configcheckbox('local_edtech/aiunlockall', 'Mở cả ba loại bài cho mọi học viên',
+        'Bật (mặc định, tạm thời): học viên chọn được cả Poster Module 0, Sản phẩm Module 1 đến 3 và Infographic cuối khoá. Tắt: loại bài chỉ mở khi học viên vào được bài đầu của phần đó. Quản trị viên luôn mở hết và không giới hạn lượt.', 1));
+    $settings->add(new admin_setting_configtext('local_edtech/aiperuser', 'Số lần AI chấm tối đa mỗi học viên mỗi 24 giờ', '', 3, PARAM_INT));
+    $settings->add(new admin_setting_configtext('local_edtech/aiperday', 'Tổng số lần AI chấm tối đa mỗi 24 giờ (cả khoá)',
+        'Đặt thấp hơn hạn mức miễn phí của khoá để không hết hạn mức giữa chừng. 0 là không giới hạn.', 50, PARAM_INT));
+
     $settings->add(new admin_setting_heading('local_edtech/h2', 'Lộ trình (phút học mục tiêu mỗi ngày)',
         'Học đủ 50% số phút này trong ngày thì giữ được chuỗi. Lộ trình không giới hạn: chỉ cần vào học.'));
     $settings->add(new admin_setting_configtext('local_edtech/target1m', 'Lộ trình 1 tháng', '', 25, PARAM_INT));

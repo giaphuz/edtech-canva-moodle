@@ -374,7 +374,7 @@ class observer {
         global $DB;
         $userid = (int) $event->objectid;
         foreach (['local_edtech_state', 'local_edtech_day', 'local_edtech_srs', 'local_edtech_stars',
-                'local_edtech_request', 'local_edtech_remember', 'local_edtech_points'] as $table) {
+                'local_edtech_request', 'local_edtech_remember', 'local_edtech_points', 'local_edtech_aicham'] as $table) {
             $DB->delete_records($table, ['userid' => $userid]);
         }
     }

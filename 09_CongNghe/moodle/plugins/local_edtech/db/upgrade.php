@@ -187,5 +187,24 @@ function xmldb_local_edtech_upgrade($oldversion) {
         }
         upgrade_plugin_savepoint(true, 2026120606, 'local', 'edtech');
     }
+    if ($oldversion < 2026121401) {
+        // AI nhận xét bài nộp (Gemini): bảng lưu kết quả để giới hạn số lần chấm và cho giáo viên xem lại.
+        $table = new xmldb_table('local_edtech_aicham');
+        if (!$dbman->table_exists($table)) {
+            $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+            $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+            $table->add_field('kind', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL, null, null);
+            $table->add_field('score', XMLDB_TYPE_INTEGER, '4', null, XMLDB_NOTNULL, null, '0');
+            $table->add_field('needsreview', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0');
+            $table->add_field('model', XMLDB_TYPE_CHAR, '60', null, XMLDB_NOTNULL, null, null);
+            $table->add_field('result', XMLDB_TYPE_TEXT, null, null, null, null, null);
+            $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+            $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+            $table->add_key('userid', XMLDB_KEY_FOREIGN, ['userid'], 'user', ['id']);
+            $table->add_index('usertime', XMLDB_INDEX_NOTUNIQUE, ['userid', 'timecreated']);
+            $dbman->create_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026121401, 'local', 'edtech');
+    }
     return true;
 }

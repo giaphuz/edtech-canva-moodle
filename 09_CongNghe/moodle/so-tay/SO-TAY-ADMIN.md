@@ -113,3 +113,11 @@ Khi hỏng nặng: bật bảo trì trước, rồi khôi phục. Đừng sửa 
 ## 12. Bảo mật
 
 Giữ kín 4 thứ: mật khẩu admin, mật khẩu ứng dụng Gmail, mã bí mật Google OAuth, bản sao lưu. Không gửi mật khẩu, `config.php`, `.env` qua chat hay email. Khoá các tài khoản thử `kt_*` khi không dùng. Học viên xin xoá tài khoản thì dữ liệu bị xoá sau 3 ngày. Nếu nghi lộ thông tin: đổi ngay mật khẩu admin, tạo lại mật khẩu ứng dụng Gmail và mã Google OAuth, xem Nhật ký.
+
+## 13. AI nhận xét bài nộp (Gemini)
+
+- Bật/tắt và đổi giới hạn lượt: Quản trị trang → Plugin → Plugin cục bộ → Khoá Canva (EdTech) → Cài đặt chung, mục "AI nhận xét bài nộp". Đang đặt 5 lượt mỗi học viên mỗi ngày, 50 lượt cả khoá.
+- Điểm AI chỉ tham khảo, không vào sổ điểm.
+- Bài "AI nhận xét sản phẩm Module 0" thêm vào khoá bằng `build/ai_bai_cuoi_m0.php` (chỉ chạy khi đã bật và có khoá). Sau đó chứng nhận Module 0 cần: bài 0.1, 0.2, AI nhận xét một ảnh, đã xác nhận Gmail. Chạy lại `build_course.php` thì phải chạy lại script này.
+- Khoá Gemini chỉ dán vào ô cài đặt trên Moodle, không gửi qua chat, không đưa lên GitHub.
+- Chi tiết: `plugins/local_edtech/HUONG_DAN_AI_NHAN_XET.md`.
